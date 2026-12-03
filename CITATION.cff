@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this software or work, please cite it using the metadata from this file."
+type: software
+title: "Calibrating an Underwater Camera in Air: Removing the Corrective Optic from a Laser-Camera Rig"
+authors:
+  - family-names: "Crutchfield"
+    given-names: "Christopher L."
+    email: "ccrutchf@ucsd.edu"
+    affiliation: "University of California San Diego"
+    orcid: https://orcid.org/0000-0002-2011-721X
+  - family-names: "Schurgers"
+    given-names: "Curt"
+    email: "cschurgers@ucsd.edu"
+    affiliation: "University of California San Diego"
+  - family-names: "Kastner"
+    given-names: "Ryan"
+    email: "kastner@ucsd.edu"
+    affiliation: "University of California San Diego"
+    orcid: https://orcid.org/0000-0001-9062-5570
+keywords:
+  - "Laser triangulation rangefinding"
+  - "flat port"
+  - "camera calibration"
+  - "commercial off-the-shelf"
+  - "citizen science"
+  - "underwater sensing"
+  - "ecology"
+preferred-citation:
+  type: conference-paper
+  title: "Calibrating an Underwater Camera in Air: Removing the Corrective Optic from a Laser-Camera Rig"
+  authors:
+    - family-names: "Crutchfield"
+      given-names: "Christopher L."
+      email: "ccrutchf@ucsd.edu"
+      orcid: https://orcid.org/0000-0002-2011-721X
+      affiliation: "University of California San Diego"
+    - family-names: "Schurgers"
+      given-names: "Curt"
+      email: "cschurgers@ucsd.edu"
+      affiliation: "University of California San Diego"
+    - family-names: "Kastner"
+      given-names: "Ryan"
+      email: "kastner@ucsd.edu"
+      orcid: https://orcid.org/0000-0001-9062-5570
+      affiliation: "University of California San Diego"
+  collection-title: "Proceedings of The 20th International Conference on Underwater Networks and Systems (WUWNet '26)"
+  conference:
+    name: "The 20th International Conference on Underwater Networks and Systems (WUWNet '26)"
+    city: "Hong Kong"
+    country: "CN"
+    date-start: 2026-12-02
+    date-end: 2026-12-05
+  publisher:
+    name: "Association for Computing Machinery"
+    city: "New York"
+    region: "NY"
+    country: "US"
+  year: 2026
+  month: 12
+  pages: 8
+  # doi: "10.1145/XXXXXXX.XXXXXXX"

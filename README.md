@@ -1,8 +1,18 @@
 # wuwnet-fishsense2026
 
+![Image of LEGO bricks used for calibration](calibration_model/calibration_model.png)
+
+[Instructions for building the model](calibration_model/calibration_model.pdf)
+
+TODO: FishSense Lite Citation: https://arxiv.org/html/2611.08732v1
+
+TODO: paper: ./paper/manuscript.pdf
+
 Calibrating an underwater laser–camera rig without an in-water reference
-(WUWNet 2026). The paper draft is [`PAPER.md`](PAPER.md); its standing
-self-review, including what is still open, is [`REVIEW.md`](REVIEW.md).
+(WUWNet 2026).
+
+TODO: Remove references to the laser calibration work.  it wasn't in the paper
+
 
 A rig that measures fish length from one camera and one laser dot has to
 calibrate two things, and conventionally both are calibrated against a reference
@@ -79,10 +89,3 @@ and so `uv sync --group raw`, on a Linux x86_64 machine that holds the dataset.
 > refraction correction of underwater cameras in flat-pane housings,"* Ocean
 > Engineering 133 (2017) 9–22. `uv run pytest` pins our implementation against
 > that paper's own Table 1.
-
-## Sibling repos
-
-| repo | paper | relationship |
-|---|---|---|
-| `imwut_2026_fishsense_lite` | the system paper | quantifies the failure this repo's corrections address; shares the forward model verbatim |
-| `cscw-fishsense2027` | deployability for citizen scientists | consumes the target-free laser calibration; see its `HANDOFF.md` §7 |
