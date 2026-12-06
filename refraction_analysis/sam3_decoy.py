@@ -1,7 +1,9 @@
 """SAM3 masks of the pool decoy, one per on-decoy frame, and the body size at the dot.
 
-Produces data/decoy_sam3_masks.npz and data/decoy_sam3.csv, which
-laser_per_dive.ipynb consumes; the notebook does not need SAM3 itself.
+Produces data/decoy_sam3_masks.npz and data/decoy_sam3.csv. The CSV is the
+committed artifact behind the paper's decoy length figure (the same 12 decoy
+frames run through the brick and checkerboard calibrations); nothing in this
+repo re-derives it, so it is regenerated only if the decoy frames change.
 
 Mirrors fishsense-lite's head/tail stage (predict_headtail_image.py): an
 1800x1350 crop centred on the laser dot, text prompt "fish", the mask that

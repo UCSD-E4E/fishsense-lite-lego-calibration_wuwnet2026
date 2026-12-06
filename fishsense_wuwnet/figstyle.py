@@ -57,9 +57,6 @@ PIPELINE_STYLE = {
     "In-water SVP": {"color": SERIES[1], "linestyle": DASHES[1]},
     "Pinax": {"color": SERIES[2], "linestyle": DASHES[2]},
     "Exact axial": {"color": SERIES[3], "linestyle": DASHES[3]},
-    # A different camera, not a different interpretation of ours -- slot 5 keeps
-    # it visually apart from the three flat-port treatments.
-    "Dome, 5 mm off (no correction)": {"color": SERIES[4], "linestyle": DASHES[0]},
 }
 
 
@@ -70,29 +67,6 @@ def pipeline(name: str, line: bool = True, **overrides) -> dict:
         style.pop("linestyle", None)
     style.update(overrides)
     return style
-
-
-def colour_violin(parts, colour: str) -> None:
-    """Paint a `violinplot` result, which ignores the property cycle entirely."""
-    for body in parts["bodies"]:
-        body.set_facecolor(colour)
-        body.set_edgecolor(colour)
-        body.set_alpha(0.35)
-    for key in ("cbars", "cmins", "cmaxes", "cmeans", "cmedians"):
-        if key in parts:
-            parts[key].set_color(colour)
-            parts[key].set_linewidth(1.2)
-
-
-def colour_boxes(artists, names) -> None:
-    """Paint a `boxplot` result so each box carries its pipeline's colour."""
-    for i, name in enumerate(names):
-        colour = PIPELINE_STYLE[name]["color"]
-        artists["boxes"][i].set_color(colour)
-        artists["medians"][i].set_color(colour)
-        for key in ("whiskers", "caps"):
-            for artist in artists[key][2 * i : 2 * i + 2]:
-                artist.set_color(colour)
 
 
 _INK = "#0b0b0b"
@@ -133,38 +107,6 @@ def apply() -> None:
             "legend.frameon": False,
             "figure.dpi": 110,
         }
-    )
-
-
-#: Colour for the placeholder marking. Deliberately not one of `SERIES`, so a
-#: marked figure can never be confused with a data colour.
-PLACEHOLDER_INK = "#c2410c"
-
-
-def placeholder(fig, reason: str = "awaiting real data", axes=None) -> None:
-    """Mark a figure as standing in for one that is not yet measurable.
-
-    Some figures in this repo are simulation *results* and are finished; others
-    hold a slot for a measurement that has not been taken. Those two must not
-    look alike in a draft that is about to be read by someone else, so the mark
-    is deliberately hard to miss and hard to leave in by accident: a diagonal
-    word across every axes, and a coloured strip naming the reason.
-
-    `reason` should say what would replace it, not merely that it is provisional
-    -- "rendered views, not photographs" is useful, "TODO" is not.
-    """
-    for ax in (fig.axes if axes is None else axes):
-        ax.text(
-            0.5, 0.5, "PLACEHOLDER",
-            transform=ax.transAxes, ha="center", va="center",
-            fontsize=22, rotation=28, color=PLACEHOLDER_INK,
-            alpha=0.16, fontweight="bold", zorder=50, clip_on=False,
-        )
-    fig.text(
-        0.5, 0.985, f"PLACEHOLDER \u2014 {reason}",
-        ha="center", va="top", fontsize=8.5, color="white", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor=PLACEHOLDER_INK, edgecolor="none"),
-        zorder=60,
     )
 
 

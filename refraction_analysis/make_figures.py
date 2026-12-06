@@ -19,21 +19,11 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parent
 FIGURE_DIR = ROOT.parent / "figures"
 
-#: Figures belonging to a sibling paper are written into that paper's handover
-#: folder rather than this one's `figures/`, so ownership is a property of where
-#: the generator puts the file and not of a note someone has to remember. The
-#: laser's drift and its per-dive recalibration are P1's, the rig paper: mount
-#: movement between sessions is hardware behaviour, and REVIEW.md takes
-#: extrinsics drift and per-dive recalibration out of this paper's scope.
-P1_FIGURE_DIR = ROOT.parent / "correspondence" / "p1" / "figures"
-
 #: Notebook -> (filename prefix, destination). The prefix says which analysis a
 #: figure came from; the destination says which paper it belongs to.
 NOTEBOOKS = {
     "flat_port_refraction.ipynb": ("sim-", FIGURE_DIR),
     "pool_validation.ipynb": ("pool-", FIGURE_DIR),
-    "laser_calibration.ipynb": ("drift-", P1_FIGURE_DIR),
-    "laser_per_dive.ipynb": ("perdive-", P1_FIGURE_DIR),
 }
 
 #: The notebooks apply the style themselves, so all this adds is the headless

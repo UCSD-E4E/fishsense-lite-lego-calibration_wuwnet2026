@@ -43,9 +43,9 @@ def test_compare_lines_up_a_turned_export_and_finds_a_recoloured_brick(tmp_path)
     built = tmp_path / "built.ldr"
     built.write_text("\n".join(out) + "\n")
 
-    assert compare(CORNER, CORNER)["matched"] == 35
+    assert compare(CORNER, CORNER)["matched"] == 135
     diff = compare(built, CORNER)
-    assert diff["matched"] == 35 and not diff["missing"] and not diff["extra"]
+    assert diff["matched"] == 135 and not diff["missing"] and not diff["extra"]
     assert len(diff["recoloured"]) == 1 and diff["recoloured"][0][3] == 0
 
 

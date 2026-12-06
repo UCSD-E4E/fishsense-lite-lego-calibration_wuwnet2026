@@ -27,14 +27,14 @@ from fishsense_wuwnet.calibration_model import (
 
 
 def test_the_target_is_two_wide_bricks_from_the_box():
-    """35 two-wide bricks: only these have a readable face on both sides of a wall."""
+    """135 two-wide bricks: only these have a readable face on both sides of a wall."""
     bricks = load_bricks()
-    assert len(bricks) == 35
-    assert {b.part for b in bricks} == {"3001.dat", "3002.dat", "3003.dat"}
+    assert len(bricks) == 135
+    assert {b.part for b in bricks} == {"3001.dat"}
 
 
 def test_extent_is_a_whole_number_of_studs_and_bricks():
-    """8 x 8 studs by 8 bricks: two walls of 64 mm at a right angle, 76.8 mm high.
+    """18 x 16 studs by 9 bricks: a 144 x 128 x 86.4 mm tower.
 
     The tolerance is a micron rather than exact because Studio rounds the
     rotation matrices it writes into the `.ldr`, which leaves about 40 nm on a
@@ -44,7 +44,7 @@ def test_extent_is_a_whole_number_of_studs_and_bricks():
     exact equality.
     """
     extent = extent_mm()
-    assert extent == pytest.approx([8 * STUD_MM, 8 * STUD_MM, 8 * BRICK_MM], abs=1e-3)
+    assert extent == pytest.approx([18 * STUD_MM, 16 * STUD_MM, 9 * BRICK_MM], abs=1e-3)
 
 
 def test_no_joint_has_the_same_colour_on_both_sides():
@@ -92,21 +92,21 @@ def test_no_joint_has_the_same_colour_on_both_sides():
 def test_exposed_faces_are_the_surface_a_camera_can_see():
     """Faces on the target's surface, and none buried between bricks.
 
-    The ray is cast from every corner of a face, not just its centre. On the
-    hollow tower this target replaced, casting from the centre alone let two
-    cavity faces through, reported as part of the opposite wall 128 mm from its
-    plane -- and nothing downstream noticed, because correspondence absorbed them
-    as outliers. A corner has no cavity, but the same test separates a wall's
-    inner face (open, and visible) from the faces bricks press against each other.
+    The ray is cast from every corner of a face, not just its centre. This target
+    is a hollow box, and casting from the centre alone can let a cavity face
+    through, reported as part of the opposite wall -- and nothing downstream
+    notices, because correspondence absorbs it as an outlier. Casting from every
+    corner catches it; the same test separates a wall's inner face (open, and
+    visible) from the faces bricks press against each other.
     """
     faces = exposed_faces()
     sides = [f for f in faces if f.is_side]
-    assert len(faces) == 94
-    assert Counter(f.is_side for f in faces) == {True: 86, False: 8}
-    # Outer and inner face of each wall, and each wall's far end.
-    assert sorted(Counter(tuple(np.round(f.normal, 6)) for f in sides).values()) == [20, 20, 23, 23]
+    assert len(faces) == 201
+    assert Counter(f.is_side for f in faces) == {True: 171, False: 30}
+    # The four walls of the box, each a single plane.
+    assert sorted(Counter(tuple(np.round(f.normal, 6)) for f in sides).values()) == [40, 41, 45, 45]
     depths = np.array([face.centre @ face.normal for face in sides])
-    assert np.abs(depths[:, None] - [0.0, 16.0, 64.0]).min(axis=1).max() < 1e-3
+    assert np.abs(depths[:, None] - [48.0, 64.0, 80.0]).min(axis=1).max() < 1e-3
 
 
 def test_every_lattice_point_sits_on_a_brick_corner():
@@ -125,8 +125,8 @@ def test_the_bond_produces_tee_junctions_rather_than_saddle_points():
     """
     points = lattice_points()
     junctions = [p for p in points if p.is_junction]
-    assert len(points) == 198
-    assert len(junctions) == 68
+    assert len(points) == 350
+    assert len(junctions) == 240
     assert all(p.is_tee for p in junctions), "a running bond admits no other kind"
 
 

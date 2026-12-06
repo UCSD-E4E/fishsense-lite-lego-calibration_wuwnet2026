@@ -7,3 +7,5 @@ In this paper, we leverage LEGO bricks for calibration of camera intrinsics.  Le
 We also make the [instructions](calibration_model/calibration_model.pdf) available for building this model out existing LEGO bricks.  To be able to do this, we use the [Pinax Camera Model](https://doi.org/10.1016/j.oceaneng.2017.01.029).  We build upon [FishSense Lite](https://doi.org/10.48550/arXiv.2611.08732).
 
 You can review our [paper](paper/manuscript.pdf).
+
+You can download our [presentation](paper/presentation.pptx).
